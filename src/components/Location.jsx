@@ -24,13 +24,13 @@ export default function Location() {
           {/* Left Column: Map Image Display */}
           <div className="location-map-frame">
             <img
-              src="/images/Gallery/Locarion-map.webp"
-              alt="Maytri Ambhuja location map and strategic connectivity in Hyderabad"
+              src="/images/002.jpeg"
+              alt="Maytri Ambhuja aerial layout and strategic connectivity in Hyderabad"
               className="location-map-img"
               loading="lazy"
               onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src = "/hero-bg.png";
+                e.currentTarget.src = "/images/001.jpeg";
               }}
             />
             <div className="location-map-overlay">

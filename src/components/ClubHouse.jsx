@@ -4,26 +4,26 @@ import { Eye, Sparkles, Building, Maximize2 } from 'lucide-react';
 export default function ClubHouse({ onOpenLightbox }) {
   const clubhouseImages = [
     {
-      src: '/images/Gallery/Club New update.webp',
-      alt: 'Maytri Ambhuja clubhouse',
+      src: '/images/009.jpeg',
+      alt: 'Maytri Ambhuja 90,000 S.ft Grand Club House',
       title: 'Grand Club House Architecture',
-      caption: '90,000 S.ft of world-class leisure and sports facilities'
+      caption: '90,000 S.ft of world-class leisure, sports and wellness facilities'
     },
     {
-      src: '/images/Gallery/Clubhouse Entry.webp',
-      alt: 'Maytri Ambhuja clubhouse entrance',
-      title: 'Clubhouse Grand Entrance',
-      caption: 'Welcoming lobby with resort-inspired contemporary finishes'
+      src: '/images/008.jpeg',
+      alt: 'Maytri Ambhuja Clubhouse Pool Deck & Facade',
+      title: 'Clubhouse Pool Deck & Leisure Wing',
+      caption: 'Resort-inspired contemporary architecture overlooking swimming deck'
     },
     {
-      src: '/images/Gallery/Clubhouse new.webp',
-      alt: 'Maytri Ambhuja luxury clubhouse',
-      title: 'Clubhouse Facade & Lounge',
-      caption: 'Thoughtfully planned communal zones for wellness & celebrations'
+      src: '/images/010.jpeg',
+      alt: 'Maytri Ambhuja Resort Swimming Pool & Palm Promenade',
+      title: 'Resort Swimming Pool & Promenade',
+      caption: 'Lush palm-fringed swimming pool with family recreation zones'
     },
     {
-      src: '/images/Gallery/Clubhouse top view.webp',
-      alt: 'Maytri Ambhuja clubhouse top view',
+      src: '/images/002.jpeg',
+      alt: 'Maytri Ambhuja Aerial Township & Central Park',
       title: 'Aerial View & Park Integration',
       caption: 'Seamless connection to the 4.5+ acres central landscaped park'
     }

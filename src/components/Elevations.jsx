@@ -6,75 +6,63 @@ export default function Elevations({ onOpenLightbox }) {
 
   const galleryItems = [
     {
-      src: '/images/Gallery/villas/villa1.webp',
-      alt: 'Maytri Ambhuja luxury villa elevation 1',
-      title: 'Villa Elevation - Type A',
+      src: '/images/005.jpeg',
+      alt: 'Maytri Ambhuja Villa 305 Front Elevation',
+      title: 'Modern Villa Front Elevation',
       category: 'villas'
     },
     {
-      src: '/images/Gallery/villas/villa2.webp',
-      alt: 'Maytri Ambhuja luxury villa elevation 2',
-      title: 'Villa Elevation - Type B',
+      src: '/images/004.jpeg',
+      alt: 'Maytri Ambhuja Villa Streetscape with Families',
+      title: 'Villa Enclave Streetscape',
       category: 'villas'
     },
     {
-      src: '/images/Gallery/villas/villa3.webp',
-      alt: 'Maytri Ambhuja modern villa facade',
-      title: 'Villa Elevation - Street View',
+      src: '/images/006.jpeg',
+      alt: 'Maytri Ambhuja Private Villa Terrace & Sun Deck',
+      title: 'Private Villa Terrace & Sun Deck',
       category: 'villas'
     },
     {
-      src: '/images/Gallery/villas/villa4.webp',
-      alt: 'Maytri Ambhuja spacious villa elevation',
-      title: 'Contemporary Villa Architecture',
-      category: 'villas'
-    },
-    {
-      src: '/images/Gallery/villas/villa5.webp',
-      alt: 'Maytri Ambhuja contemporary villa exterior',
-      title: 'Premium Villa Corner View',
-      category: 'villas'
-    },
-    {
-      src: '/images/Gallery/villas/villa6.webp',
-      alt: 'Maytri Ambhuja premium villa design',
-      title: 'Architectural Elevation Detail',
-      category: 'villas'
-    },
-    {
-      src: '/images/Gallery/PARK_DAY_ED.webp',
-      alt: 'Maytri Ambhuja central landscaped park',
-      title: '4.5 Acres Central Park',
+      src: '/images/001.jpeg',
+      alt: 'Maytri Ambhuja Grand Entrance Arch & Security Portal',
+      title: 'Grand Entrance Portal',
       category: 'landscape'
     },
     {
-      src: '/images/Gallery/Park_Top View.webp',
-      alt: 'Maytri Ambhuja central park top view',
-      title: 'Park Aerial Landscape',
+      src: '/images/003.jpeg',
+      alt: 'Maytri Ambhuja Boulevard Entrance Gate',
+      title: 'Boulevard Entrance Gate',
       category: 'landscape'
     },
     {
-      src: '/images/Gallery/Amphitheatre.webp',
-      alt: 'Maytri Ambhuja open amphitheatre',
-      title: 'Open Amphitheatre',
+      src: '/images/007.jpeg',
+      alt: 'Maytri Ambhuja Tree-Lined Avenue & Cycling Pathways',
+      title: 'Avenue Boulevard & Pathways',
+      category: 'landscape'
+    },
+    {
+      src: '/images/002.jpeg',
+      alt: 'Maytri Ambhuja Aerial Master Layout & 4.5 Acres Park',
+      title: 'Aerial Master Township Layout',
+      category: 'landscape'
+    },
+    {
+      src: '/images/009.jpeg',
+      alt: 'Maytri Ambhuja 90,000 S.ft Grand Club House Architecture',
+      title: '90,000 S.ft Grand Clubhouse',
       category: 'leisure'
     },
     {
-      src: '/images/Gallery/Pool.webp',
-      alt: 'Maytri Ambhuja resort swimming pool',
-      title: 'Resort Swimming Pool',
+      src: '/images/008.jpeg',
+      alt: 'Maytri Ambhuja Clubhouse Swimming Pool Deck',
+      title: 'Clubhouse Swimming Pool Deck',
       category: 'leisure'
     },
     {
-      src: '/images/Gallery/Kids Play_02.webp',
-      alt: 'Maytri Ambhuja children playing area',
-      title: 'Dedicated Kids Play Zone',
-      category: 'leisure'
-    },
-    {
-      src: '/images/Gallery/Cricket Pitch.webp',
-      alt: 'Maytri Ambhuja sports cricket pitch',
-      title: 'Cricket Net Pitch',
+      src: '/images/010.jpeg',
+      alt: 'Maytri Ambhuja Resort-Style Lap Pool & Promenade',
+      title: 'Resort Swimming Pool & Deck',
       category: 'leisure'
     }
   ];

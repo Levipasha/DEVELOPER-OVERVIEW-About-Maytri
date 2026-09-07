@@ -115,6 +115,16 @@ export default function Footer({ onOpenPrivacy }) {
             <button className="legal-link-btn" onClick={onOpenPrivacy}>
               Privacy Policy
             </button>
+            <span style={{ color: 'rgba(255,255,255,0.2)' }}>•</span>
+            <a 
+              href="http://localhost:5174" 
+              target="_blank" 
+              rel="noreferrer" 
+              className="legal-link-btn"
+              style={{ color: '#2dd4bf', textDecoration: 'none' }}
+            >
+              Admin Lead Portal ↗
+            </a>
           </div>
         </div>
       </div>

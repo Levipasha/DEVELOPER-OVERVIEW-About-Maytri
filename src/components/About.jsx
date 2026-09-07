@@ -60,12 +60,12 @@ export default function About({ onOpenEnquiry }) {
           <div className="about-visual">
             <div className="about-card-frame">
               <img
-                src="/images/Gallery/villas/villa1.webp"
+                src="/images/005.jpeg"
                 alt="Maytri Ambhuja luxury villa exterior architecture in Hyderabad"
                 className="about-img"
                 onError={(e) => {
                   e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/hero-bg.png";
+                  e.currentTarget.src = "/images/004.jpeg";
                 }}
               />
               <div className="about-card-badge">

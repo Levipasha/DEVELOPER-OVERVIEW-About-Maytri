@@ -61,7 +61,7 @@ export default function LightboxModal({ isOpen, images, activeIndex, onClose, on
           className="lightbox-image"
           onError={(e) => {
             e.currentTarget.onerror = null;
-            e.currentTarget.src = "/hero-bg.png";
+            e.currentTarget.src = "/images/001.jpeg";
           }}
         />
         <div className="lightbox-caption-bar">

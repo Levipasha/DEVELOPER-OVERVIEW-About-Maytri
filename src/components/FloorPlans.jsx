@@ -222,7 +222,7 @@ export default function FloorPlans({ onOpenEnquiry, onOpenLightbox }) {
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/hero-bg.png";
+                    e.currentTarget.src = "/images/005.jpeg";
                   }}
                 />
                 <div className="blueprint-overlay">

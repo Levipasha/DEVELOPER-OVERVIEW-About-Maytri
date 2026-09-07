@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import StructuredData from './components/StructuredData';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -16,7 +16,7 @@ import Footer from './components/Footer';
 import LightboxModal from './components/LightboxModal';
 import BrochureModal from './components/BrochureModal';
 import PrivacyModal from './components/PrivacyModal';
-import { Phone, Download, MessageSquare } from 'lucide-react';
+import { Phone, MessageSquare } from 'lucide-react';
 
 export default function App() {
   // Modal states
@@ -28,6 +28,33 @@ export default function App() {
 
   const [brochureModalOpen, setBrochureModalOpen] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+
+  // Floating Action Bar Visibility: Hide on Scroll Down, Show on Scroll Up
+  const [showFloatingBar, setShowFloatingBar] = useState(true);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      // Show if near top of page (< 80px)
+      if (currentScrollY < 80) {
+        setShowFloatingBar(true);
+      } 
+      // Hide when scrolling down, show when scrolling up
+      else if (currentScrollY > lastScrollY + 5) {
+        setShowFloatingBar(false); // scrolling down
+      } else if (currentScrollY < lastScrollY - 5) {
+        setShowFloatingBar(true); // scrolling up
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleOpenLightbox = (images, index = 0) => {
     setLightboxState({
@@ -121,7 +148,11 @@ export default function App() {
       />
 
       {/* Floating Action Strip for Fast Enquiries */}
-      <div className="floating-action-bar" role="region" aria-label="Quick Actions">
+      <div 
+        className={`floating-action-bar ${showFloatingBar ? 'floating-action-bar--visible' : 'floating-action-bar--hidden'}`} 
+        role="region" 
+        aria-label="Quick Actions"
+      >
         <a
           href="tel:04024200456"
           className="floating-btn floating-btn--call"
@@ -132,21 +163,12 @@ export default function App() {
         </a>
 
         <button
-          className="floating-btn floating-btn--brochure"
-          onClick={() => setBrochureModalOpen(true)}
-          aria-label="Download Project Brochure"
-        >
-          <Download size={16} />
-          <span>Brochure</span>
-        </button>
-
-        <button
           className="floating-btn floating-btn--enquire"
           onClick={scrollToContact}
           aria-label="Enquire Now"
         >
           <MessageSquare size={16} />
-          <span>Enquire</span>
+          <span>Enquire Now</span>
         </button>
       </div>
 

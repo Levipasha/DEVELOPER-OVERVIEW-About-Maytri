@@ -5,10 +5,13 @@ export default function CtaBanner() {
   return (
     <section className="cta-banner-section">
       <div className="cta-banner">
-        {/* Background image */}
-        <img
-          src="/cta-bg.jpg"
-          alt="Abstract 3D landscape"
+        {/* Background video */}
+        <video
+          src="/cta-bg.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
           className="cta-banner__bg"
         />
         {/* Dark navy overlay */}

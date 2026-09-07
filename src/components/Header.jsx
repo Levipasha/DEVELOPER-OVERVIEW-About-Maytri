@@ -106,9 +106,32 @@ export default function Header({ onOpenEnquiry, onOpenBrochure }) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer & Backdrop */}
+      {mobileMenuOpen && (
+        <div 
+          className="mobile-nav-backdrop" 
+          onClick={() => setMobileMenuOpen(false)} 
+          aria-hidden="true" 
+        />
+      )}
+
       <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'mobile-nav-drawer--open' : ''}`}>
         <div className="mobile-nav-content">
+          <div className="mobile-drawer-top">
+            <img
+              src="/ambhuja-logo.png"
+              alt="Maytri Ambhuja"
+              className="mobile-drawer-logo"
+            />
+            <button 
+              className="mobile-drawer-close"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              <X size={22} />
+            </button>
+          </div>
+
           <div className="mobile-rera-tag">
             <Shield size={14} />
             <span>RERA NO: P02400007647</span>
@@ -136,7 +159,7 @@ export default function Header({ onOpenEnquiry, onOpenBrochure }) {
             <button className="btn-secondary w-full" onClick={() => { setMobileMenuOpen(false); onOpenBrochure(); }}>
               <span>Download Brochure</span>
             </button>
-            <a href="tel:040-24200456" className="mobile-call-link">
+            <a href="tel:04024200456" className="mobile-call-link">
               <Phone size={15} />
               <span>Call: 040-24200456</span>
             </a>

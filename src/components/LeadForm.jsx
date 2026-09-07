@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Phone, Mail, Calendar, Download, CheckCircle2, AlertCircle, ArrowUpRight, ShieldCheck } from 'lucide-react';
+import { saveLead } from '../services/leadStorage';
 
 // Production configuration endpoint for CRM/Email integration
 export const FORM_ENDPOINT = ""; // Set your API endpoint here (e.g. "/api/enquiry" or formspree URL)
@@ -65,10 +66,21 @@ export default function LeadForm({ onOpenBrochure }) {
           body: JSON.stringify(formData)
         });
         if (!response.ok) throw new Error('Submission failed');
-      } else {
-        // Simulated local success state for demonstration
-        await new Promise(resolve => setTimeout(resolve, 800));
       }
+
+      // Save to shared lead store for Admin App & CRM
+      saveLead({
+        fullName: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        preferredMethod: formData.preferredMethod,
+        message: formData.message,
+        source: 'Landing Page CTA Enquiry',
+        status: 'New'
+      });
+
+      // Small UI delay for smooth feedback
+      await new Promise(resolve => setTimeout(resolve, 500));
 
       setIsSuccess(true);
       setFormData({
@@ -91,7 +103,7 @@ export default function LeadForm({ onOpenBrochure }) {
       <div className="lead-media-wrapper">
         <video
           className="lead-media-bg"
-          src="/hero-bg.mp4"
+          src="/am-web-video-11.mp4"
           autoPlay
           loop
           muted
@@ -101,13 +113,24 @@ export default function LeadForm({ onOpenBrochure }) {
       </div>
 
       <div className="section-container lead-container-rel">
+        {/* Top Header inside CTA Video Section */}
+        <div className="lead-section-top-header">
+          <span className="eyebrow-tag lead-top-tag">MAYTRI AMBHUJA</span>
+          <h2 className="lead-top-title">
+            Exclusive Villa Township in Hyderabad
+          </h2>
+          <p className="lead-top-subtitle">
+            Premium Gated Community Living with 4.5 Acres Central Park &amp; 90,000 S.ft Clubhouse
+          </p>
+        </div>
+
         <div className="lead-grid">
           {/* Left Column: Contact Value Proposition & Direct Channels */}
           <div className="lead-info-card">
             <span className="eyebrow-tag">CONNECT WITH SALES DESK</span>
-            <h2 className="lead-heading">
+            <h3 className="lead-heading">
               Make Maytri Ambhuja Your Next Address
-            </h2>
+            </h3>
             <p className="lead-subtext">
               Connect with the Maytri Group team for project details, villa floor plans, brochure information and site visit assistance.
             </p>

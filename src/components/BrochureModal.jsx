@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Download, CheckCircle2, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { saveLead } from '../services/leadStorage';
 
 // Configuration point for brochure download file
 export const BROCHURE_URL = "/assets/maytri-ambhuja-brochure.pdf";
@@ -31,6 +32,16 @@ export default function BrochureModal({ isOpen, onClose }) {
       setError('Please enter a valid 10-digit phone number.');
       return;
     }
+
+    saveLead({
+      fullName: name.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      preferredMethod: 'WhatsApp',
+      source: 'Brochure Download',
+      message: 'Requested official township brochure and floor plans.',
+      status: 'New'
+    });
 
     setError('');
     setIsSuccess(true);

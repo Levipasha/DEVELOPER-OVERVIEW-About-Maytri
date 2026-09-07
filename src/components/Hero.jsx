@@ -31,8 +31,8 @@ export default function Hero({ onOpenEnquiry, onOpenBrochure }) {
       <div className="hero-media-wrapper">
         <video
           className="hero-media-bg"
-          src="/hero-bg.mp4"
-          poster="/images/Gallery/Club New update.webp"
+          src="/am-web-video-22.mp4"
+          poster="/images/001.jpeg"
           autoPlay
           loop
           muted
@@ -41,7 +41,7 @@ export default function Hero({ onOpenEnquiry, onOpenBrochure }) {
         <div className="hero-media-overlay" />
       </div>
 
-      {/* Hero Content Container */}
+      {/* Hero Content Container on Video */}
       <div className="hero-container">
         <div className="hero-content">
           {/* Top Developer Badge */}
