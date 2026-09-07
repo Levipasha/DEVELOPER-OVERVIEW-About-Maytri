@@ -147,28 +147,23 @@ export default function App() {
         onOpenPrivacy={() => setPrivacyModalOpen(true)}
       />
 
-      {/* Floating Action Strip for Fast Enquiries */}
+      {/* Floating Action Strip for Fast Enquiries — Single Unified Action Button */}
       <div 
         className={`floating-action-bar ${showFloatingBar ? 'floating-action-bar--visible' : 'floating-action-bar--hidden'}`} 
         role="region" 
         aria-label="Quick Actions"
       >
-        <a
-          href="tel:04024200456"
-          className="floating-btn floating-btn--call"
-          aria-label="Call Sales Desk"
-        >
-          <Phone size={16} />
-          <span>Call 040-24200456</span>
-        </a>
-
         <button
-          className="floating-btn floating-btn--enquire"
+          className="floating-btn floating-btn--unified"
           onClick={scrollToContact}
-          aria-label="Enquire Now"
+          aria-label="Call or Enquire about Maytri Ambhuja"
         >
-          <MessageSquare size={16} />
-          <span>Enquire Now</span>
+          <div className="unified-btn-icon-cluster">
+            <Phone size={15} className="unified-icon-call" />
+            <span className="unified-icon-divider">/</span>
+            <MessageSquare size={15} className="unified-icon-msg" />
+          </div>
+          <span className="unified-btn-text">Call / Enquire</span>
         </button>
       </div>
 

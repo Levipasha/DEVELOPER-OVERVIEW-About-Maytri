@@ -118,17 +118,19 @@ export default function Header({ onOpenEnquiry, onOpenBrochure }) {
       <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'mobile-nav-drawer--open' : ''}`}>
         <div className="mobile-nav-content">
           <div className="mobile-drawer-top">
-            <img
-              src="/ambhuja-logo.png"
-              alt="Maytri Ambhuja"
-              className="mobile-drawer-logo"
-            />
+            <div className="mobile-drawer-logo-wrap">
+              <img
+                src="/ambhuja-logo.png"
+                alt="Maytri Ambhuja"
+                className="mobile-drawer-logo"
+              />
+            </div>
             <button 
               className="mobile-drawer-close"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Close menu"
             >
-              <X size={22} />
+              <X size={20} />
             </button>
           </div>
 
