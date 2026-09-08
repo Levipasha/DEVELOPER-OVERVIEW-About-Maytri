@@ -1,27 +1,29 @@
 import React from 'react';
-import { ArrowUpRight, Download, ShieldCheck, Trees, Sparkles, Home, Users } from 'lucide-react';
+import { ArrowUpRight, ShieldCheck, Trees, Home, Sparkles, Shield, Building2, MapPin } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
-export default function Hero({ onOpenEnquiry, onOpenBrochure }) {
-  const highlights = [
+export default function Hero({ onOpenBookVisit }) {
+  // 4 Key Button / Badge Details for the first section of the main page
+  const keyHighlights = [
     {
       icon: Trees,
-      title: '4.5 Acres',
-      subtitle: 'Dedicated Green Park'
+      title: '55 Acres',
+      subtitle: 'Project Areas'
     },
     {
       icon: Home,
-      title: 'Spacious Villas',
-      subtitle: 'Picturesque Pathways'
+      title: '516',
+      subtitle: 'Premium Villas'
     },
     {
-      icon: Sparkles,
-      title: 'Rich Finishes',
-      subtitle: 'Premium Living'
+      icon: Building2,
+      title: '90,000 Sft',
+      subtitle: 'Club House'
     },
     {
-      icon: Users,
-      title: 'All Age Groups',
-      subtitle: 'Inclusive Villa Spaces'
+      icon: Shield,
+      title: 'Gated Community',
+      subtitle: '3-Tier Security'
     }
   ];
 
@@ -31,8 +33,8 @@ export default function Hero({ onOpenEnquiry, onOpenBrochure }) {
       <div className="hero-media-wrapper">
         <video
           className="hero-media-bg"
-          src="/am-web-video-22.mp4"
-          poster="/images/001.jpeg"
+          src={CLOUDINARY_MEDIA.heroVideo}
+          poster={CLOUDINARY_MEDIA.heroPoster}
           autoPlay
           loop
           muted
@@ -44,61 +46,55 @@ export default function Hero({ onOpenEnquiry, onOpenBrochure }) {
       {/* Hero Content Container on Video */}
       <div className="hero-container">
         <div className="hero-content">
-          {/* Top Developer Badge */}
+          {/* Top Developer & RERA Eyebrow */}
           <div className="hero-eyebrow">
-            <span className="eyebrow-pill">MAYTRI GROUP</span>
+            <span className="eyebrow-pill">MAYTRI GROUP &amp; SANGHI CITY</span>
             <span className="eyebrow-rera">
               <ShieldCheck size={14} className="eyebrow-rera-icon" />
               RERA NO: P02400007647
             </span>
           </div>
 
-          {/* Primary H1 */}
+          {/* Main Title */}
           <h1 className="hero-title">
-            Exclusive Villa Township in Hyderabad
+            Exclusive Premium Villa Township near <br className="hidden md:inline" />
+            ORR, EXIT no 11.
           </h1>
 
-          {/* Supporting Heading */}
-          <p className="hero-subheading">
-            Spacious Villas with Picturesque Pathways &amp; Rich Finishes
-          </p>
+          {/* Pricing Subtitle Below Main Title */}
+          <div className="hero-price-badge">
+            <span className="hero-price-highlight">
+              Spacious Villa Starts from 3.2Cr + Amenities Extra
+            </span>
+          </div>
 
           {/* Supporting Description */}
           <p className="hero-description">
-            Surrounded by pristine landscapes and tree-lined avenues, experience an eco-friendly lifestyle designed for comfortable community living.
+            Experience ultra-luxury living spread across a magnificent 55-acre master-planned township with 516 bespoke triplex villas and Hyderabad's grandest 90,000 sq.ft clubhouse.
           </p>
 
-          {/* Call-to-Action Buttons */}
-          <div className="hero-cta-group">
+          {/* Single Prominent CTA Button: Book Your Villa Visit */}
+          <div className="hero-cta-group hero-cta-group--single">
             <button
-              className="btn-primary hero-btn"
-              onClick={onOpenEnquiry}
-              aria-label="Enquire about Maytri Ambhuja Villas"
+              className="btn-primary hero-btn hero-btn--featured"
+              onClick={onOpenBookVisit}
+              aria-label="Book Your Villa Visit at Maytri Ambhuja"
             >
-              <span>Enquire Now</span>
+              <span className="hero-btn-text">Book Your Villa Visit</span>
               <div className="btn-icon-bubble">
-                <ArrowUpRight size={15} strokeWidth={2.5} />
+                <ArrowUpRight size={17} strokeWidth={2.5} />
               </div>
-            </button>
-
-            <button
-              className="btn-glass hero-btn"
-              onClick={onOpenBrochure}
-              aria-label="Download Maytri Ambhuja Project Brochure"
-            >
-              <Download size={15} strokeWidth={2} />
-              <span>Download Brochure</span>
             </button>
           </div>
         </div>
 
-        {/* Hero Visual Highlights Strip */}
-        <div className="hero-highlights-strip" role="region" aria-label="Key Township Highlights">
+        {/* 4 Details for First Section (Hero Highlights Strip) */}
+        <div className="hero-highlights-strip" role="region" aria-label="4 Key Township Highlights">
           <div className="highlights-grid">
-            {highlights.map((item, index) => {
+            {keyHighlights.map((item, index) => {
               const Icon = item.icon;
               return (
-                <div key={index} className="highlight-item">
+                <div key={index} className="highlight-item" onClick={onOpenBookVisit} style={{ cursor: 'pointer' }} title="Click to Book Villa Visit">
                   <div className="highlight-icon-box">
                     <Icon size={20} strokeWidth={1.8} />
                   </div>

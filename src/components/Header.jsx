@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Shield, Phone, ArrowUpRight } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
 export default function Header({ onOpenEnquiry, onOpenBrochure }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -13,7 +14,7 @@ export default function Header({ onOpenEnquiry, onOpenBrochure }) {
     { name: 'Elevations', href: '#elevations', id: 'elevations' },
     { name: 'Floor Plans', href: '#floorplans', id: 'floorplans' },
     { name: 'Amenities', href: '#amenities', id: 'amenities' },
-    { name: 'Location Map', href: '#location', id: 'location' },
+    { name: 'Our Projects', href: '#projects', id: 'projects' },
     { name: 'Specifications', href: '#specifications', id: 'specifications' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
@@ -51,14 +52,26 @@ export default function Header({ onOpenEnquiry, onOpenBrochure }) {
   return (
     <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`}>
       <div className="header-inner">
-        {/* Brand Logo Image */}
-        <a href="#home" className="header-brand" onClick={(e) => handleNavClick(e, '#home')}>
-          <img
-            src="/ambhuja-logo.png"
-            alt="Maytri Ambhuja Logo"
-            className="header-logo-img"
-          />
-        </a>
+        {/* Brand Logos Side by Side: 1) Sanghi City, 2) Ambhuja by Maytri */}
+        <div className="header-brand-group">
+          <a href="#home" className="header-brand-secondary" onClick={(e) => handleNavClick(e, '#home')} title="Sanghi City">
+            <img
+              src={CLOUDINARY_MEDIA.sanghiLogo || '/sanghicity-logo.png'}
+              alt="Sanghi City Logo"
+              className="header-secondary-logo-img"
+            />
+          </a>
+
+          <div className="header-brand-divider" aria-hidden="true" />
+
+          <a href="#home" className="header-brand" onClick={(e) => handleNavClick(e, '#home')} title="Ambhuja by Maytri">
+            <img
+              src={CLOUDINARY_MEDIA.logo}
+              alt="Ambhuja by Maytri Logo"
+              className="header-logo-img"
+            />
+          </a>
+        </div>
 
         {/* Desktop Navigation */}
         <nav className="desktop-nav" aria-label="Main Navigation">
@@ -120,8 +133,13 @@ export default function Header({ onOpenEnquiry, onOpenBrochure }) {
           <div className="mobile-drawer-top">
             <div className="mobile-drawer-logo-wrap">
               <img
-                src="/ambhuja-logo.png"
-                alt="Maytri Ambhuja"
+                src={CLOUDINARY_MEDIA.sanghiLogo || '/sanghicity-logo.png'}
+                alt="Sanghi City"
+                className="mobile-drawer-secondary-logo"
+              />
+              <img
+                src={CLOUDINARY_MEDIA.logo}
+                alt="Ambhuja by Maytri"
                 className="mobile-drawer-logo"
               />
             </div>

@@ -1,31 +1,50 @@
 import React, { useState } from 'react';
 import { Eye, Sparkles, Building, Maximize2 } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
 export default function ClubHouse({ onOpenLightbox }) {
   const clubhouseImages = [
     {
-      src: '/images/009.jpeg',
-      alt: 'Maytri Ambhuja 90,000 S.ft Grand Club House',
-      title: 'Grand Club House Architecture',
-      caption: '90,000 S.ft of world-class leisure, sports and wellness facilities'
+      src: CLOUDINARY_MEDIA.clubhouse?.frontPanorama || '/clubhouse/clubhouse_front_panorama.webp',
+      alt: 'Maytri Ambhuja 90,000 SFT Club House Grand Facade & Swimming Pool',
+      title: '90,000 SFT Grand Club House & Pool',
+      caption: 'World-Class Architecture with Temperature-Controlled Infinity Pool Deck'
     },
     {
-      src: '/images/008.jpeg',
-      alt: 'Maytri Ambhuja Clubhouse Pool Deck & Facade',
-      title: 'Clubhouse Pool Deck & Leisure Wing',
-      caption: 'Resort-inspired contemporary architecture overlooking swimming deck'
+      src: CLOUDINARY_MEDIA.clubhouse?.poolAerial || '/clubhouse/clubhouse_pool_aerial.webp',
+      alt: 'Maytri Ambhuja Club House Swimming Pool & Sun Deck',
+      title: 'Resort Swimming Pool & Sun Deck',
+      caption: 'Olympic Dimension Lap Pool with Private Cabanas & Loungers'
     },
     {
-      src: '/images/010.jpeg',
-      alt: 'Maytri Ambhuja Resort Swimming Pool & Palm Promenade',
-      title: 'Resort Swimming Pool & Promenade',
-      caption: 'Lush palm-fringed swimming pool with family recreation zones'
+      src: CLOUDINARY_MEDIA.clubhouse?.eveningElevation || '/clubhouse/clubhouse_evening_elevation.webp',
+      alt: 'Maytri Ambhuja Evening Illuminated Club House Elevation',
+      title: 'Evening Illumination & Poolside',
+      caption: 'Breathtaking Night View with Poolside Reflection'
     },
     {
-      src: '/images/002.jpeg',
-      alt: 'Maytri Ambhuja Aerial Township & Central Park',
-      title: 'Aerial View & Park Integration',
-      caption: 'Seamless connection to the 4.5+ acres central landscaped park'
+      src: CLOUDINARY_MEDIA.clubhouse?.courtyardLawn || '/clubhouse/clubhouse_courtyard_lawn.webp',
+      alt: 'Maytri Ambhuja Club House Landscaped Courtyard & Lawn',
+      title: 'Landscaped Courtyard & Lawn',
+      caption: 'Lush Green Promenade with Palm Trees and Seating Alcoves'
+    },
+    {
+      src: CLOUDINARY_MEDIA.elevations?.pool || '/elevations/elevation_pool.webp',
+      alt: 'Maytri Ambhuja Resort Swimming Pool & Deck',
+      title: 'Resort Swimming Pool Deck',
+      caption: 'Tropical Landscape and Poolside Relaxation Area'
+    },
+    {
+      src: CLOUDINARY_MEDIA.elevations?.cricketPitch || '/elevations/elevation_cricket_pitch.webp',
+      alt: 'Maytri Ambhuja Professional Cricket Pitch & Sports Arena',
+      title: 'Cricket Pitch & Outdoor Sports',
+      caption: 'Professional Turf Pitch for Weekend Tournaments and Sports Enthusiasts'
+    },
+    {
+      src: CLOUDINARY_MEDIA.elevations?.parkDay || '/elevations/elevation_park_day.webp',
+      alt: 'Maytri Ambhuja 4.5 Acres Central Park & Promenade',
+      title: '4.5 Acres Central Park',
+      caption: 'Expansive Serene Parkland with Jogging Tracks and Family Pavilions'
     }
   ];
 

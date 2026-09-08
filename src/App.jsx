@@ -8,7 +8,7 @@ import ClubHouse from './components/ClubHouse';
 import Elevations from './components/Elevations';
 import FloorPlans from './components/FloorPlans';
 import Amenities from './components/Amenities';
-import Location from './components/Location';
+import OurProjects from './components/OurProjects';
 import Specifications from './components/Specifications';
 import Faq from './components/Faq';
 import LeadForm from './components/LeadForm';
@@ -16,6 +16,7 @@ import Footer from './components/Footer';
 import LightboxModal from './components/LightboxModal';
 import BrochureModal from './components/BrochureModal';
 import PrivacyModal from './components/PrivacyModal';
+import LeadWhatsAppModal from './components/LeadWhatsAppModal';
 import { Phone, MessageSquare } from 'lucide-react';
 
 export default function App() {
@@ -28,6 +29,14 @@ export default function App() {
 
   const [brochureModalOpen, setBrochureModalOpen] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+
+  // WhatsApp Lead Modal State
+  const [leadModalState, setLeadModalState] = useState({
+    isOpen: false,
+    title: "Book Your Villa Visit",
+    subtitle: "Enter your name and contact number. You will be directly connected to our official sales desk on WhatsApp.",
+    projectContext: "Maytri Ambhuja - Villa Visit"
+  });
 
   // Floating Action Bar Visibility: Hide on Scroll Down, Show on Scroll Up
   const [showFloatingBar, setShowFloatingBar] = useState(true);
@@ -72,11 +81,17 @@ export default function App() {
     setLightboxState(prev => ({ ...prev, activeIndex: newIndex }));
   };
 
+  const handleOpenBookVisit = (projectTitle = 'Maytri Ambhuja - Villa Visit') => {
+    setLeadModalState({
+      isOpen: true,
+      title: projectTitle === 'Maytri Ambhuja - Villa Visit' ? 'Book Your Villa Visit' : `Inquiry: ${projectTitle}`,
+      subtitle: 'Enter your name and contact details to connect directly with our sales director on WhatsApp.',
+      projectContext: projectTitle
+    });
+  };
+
   const scrollToContact = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    handleOpenBookVisit('Maytri Ambhuja - General Inquiry');
   };
 
   return (
@@ -86,7 +101,7 @@ export default function App() {
 
       {/* Transparent Sticky Header */}
       <Header
-        onOpenEnquiry={scrollToContact}
+        onOpenEnquiry={() => handleOpenBookVisit('Maytri Ambhuja - Header CTA')}
         onOpenBrochure={() => setBrochureModalOpen(true)}
       />
 
@@ -94,13 +109,12 @@ export default function App() {
       <main id="main-content">
         {/* 1. Hero Section with H1, RERA, CTAs & Highlights */}
         <Hero
-          onOpenEnquiry={scrollToContact}
-          onOpenBrochure={() => setBrochureModalOpen(true)}
+          onOpenBookVisit={() => handleOpenBookVisit('Maytri Ambhuja - Villa Visit')}
         />
 
         {/* 2. About Maytri Group */}
         <About
-          onOpenEnquiry={scrollToContact}
+          onOpenEnquiry={() => handleOpenBookVisit('Maytri Ambhuja - About Section')}
         />
 
         {/* 3. The Crown of Maytri Group / Statistics */}
@@ -118,19 +132,21 @@ export default function App() {
 
         {/* 6. Villa Floor Plans (222 & 300 SQ YDS East/West) */}
         <FloorPlans
-          onOpenEnquiry={scrollToContact}
+          onOpenEnquiry={() => handleOpenBookVisit('Maytri Ambhuja - Floor Plans')}
           onOpenLightbox={handleOpenLightbox}
         />
 
         {/* 7. 16 Modern Amenities */}
         <Amenities />
 
-        {/* 8. Strategic Location Map & Office Details */}
-        <Location />
+        {/* 8. Our Projects (Replaced Location Map) */}
+        <OurProjects 
+          onOpenProjectInquiry={(projectTitle) => handleOpenBookVisit(projectTitle)}
+        />
 
         {/* 9. 15 Categories Technical Specifications */}
         <Specifications
-          onOpenEnquiry={scrollToContact}
+          onOpenEnquiry={() => handleOpenBookVisit('Maytri Ambhuja - Specifications')}
         />
 
         {/* 10. Comprehensive Verified FAQ Section */}
@@ -155,15 +171,13 @@ export default function App() {
       >
         <button
           className="floating-btn floating-btn--unified"
-          onClick={scrollToContact}
-          aria-label="Call or Enquire about Maytri Ambhuja"
+          onClick={() => handleOpenBookVisit('Maytri Ambhuja - Floating Bar')}
+          aria-label="Book Villa Visit on WhatsApp"
         >
           <div className="unified-btn-icon-cluster">
-            <Phone size={15} className="unified-icon-call" />
-            <span className="unified-icon-divider">/</span>
-            <MessageSquare size={15} className="unified-icon-msg" />
+            <MessageSquare size={16} className="unified-icon-msg" />
           </div>
-          <span className="unified-btn-text">Call / Enquire</span>
+          <span className="unified-btn-text">Book Villa Visit</span>
         </button>
       </div>
 
@@ -184,6 +198,14 @@ export default function App() {
       <PrivacyModal
         isOpen={privacyModalOpen}
         onClose={() => setPrivacyModalOpen(false)}
+      />
+
+      <LeadWhatsAppModal
+        isOpen={leadModalState.isOpen}
+        title={leadModalState.title}
+        subtitle={leadModalState.subtitle}
+        projectContext={leadModalState.projectContext}
+        onClose={() => setLeadModalState(prev => ({ ...prev, isOpen: false }))}
       />
     </div>
   );

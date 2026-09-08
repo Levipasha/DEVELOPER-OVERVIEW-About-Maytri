@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
 export default function CtaBanner() {
   return (
@@ -7,7 +8,8 @@ export default function CtaBanner() {
       <div className="cta-banner">
         {/* Background video */}
         <video
-          src="/cta-bg.mp4"
+          src={CLOUDINARY_MEDIA.ctaVideo}
+          poster={CLOUDINARY_MEDIA.ctaPoster}
           autoPlay
           loop
           muted

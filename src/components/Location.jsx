@@ -1,5 +1,6 @@
 import React from 'react';
 import { MapPin, Navigation, ExternalLink, Building, Compass } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
 export default function Location() {
   const projectMapUrl = "https://maps.app.goo.gl/NmLwb4SvKnMXnbpc8";
@@ -24,14 +25,10 @@ export default function Location() {
           {/* Left Column: Map Image Display */}
           <div className="location-map-frame">
             <img
-              src="/images/002.jpeg"
+              src={CLOUDINARY_MEDIA.gallery[1].url}
               alt="Maytri Ambhuja aerial layout and strategic connectivity in Hyderabad"
               className="location-map-img"
               loading="lazy"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = "/images/001.jpeg";
-              }}
             />
             <div className="location-map-overlay">
               <a

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Award, ShieldCheck, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
 export default function About({ onOpenEnquiry }) {
   return (
@@ -60,13 +61,10 @@ export default function About({ onOpenEnquiry }) {
           <div className="about-visual">
             <div className="about-card-frame">
               <img
-                src="/images/005.jpeg"
+                src={CLOUDINARY_MEDIA.gallery[4].url}
                 alt="Maytri Ambhuja luxury villa exterior architecture in Hyderabad"
                 className="about-img"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = "/images/004.jpeg";
-                }}
+                loading="lazy"
               />
               <div className="about-card-badge">
                 <span className="badge-title">Maytri Ambhuja</span>

@@ -3,6 +3,15 @@
 const STORAGE_KEY = 'maytri_realestate_leads_db_v1';
 const CHANNEL_NAME = 'maytri_leads_sync_channel';
 
+export const getApiBaseUrl = () => {
+  if (typeof process !== 'undefined' && process.env?.REACT_APP_API_URL) return process.env.REACT_APP_API_URL;
+  if (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL) return import.meta.env.VITE_API_URL;
+  const host = (typeof window !== 'undefined' && window.location && window.location.hostname) || 'localhost';
+  return `http://${host}:5000/api`;
+};
+
+export const API_BASE_URL = getApiBaseUrl();
+
 const INITIAL_SAMPLE_LEADS = [
   {
     id: 'lead-1001',
@@ -131,7 +140,22 @@ export function saveLead(leadInput) {
       broadcastChannel.postMessage({ type: 'LEADS_UPDATED', leads: updatedLeads, newLead });
     }
   } catch (e) {
-    console.error('Error saving lead to storage', e);
+    console.error('Error saving lead to local storage', e);
+  }
+
+  // Asynchronously sync with MongoDB backend API
+  try {
+    fetch(`${API_BASE_URL}/leads`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newLead)
+    }).then(res => res.json()).then(data => {
+      console.log('✅ Lead synced to MongoDB Cloud:', data);
+    }).catch(err => {
+      console.warn('⚠️ MongoDB server sync offline, saved locally:', err.message);
+    });
+  } catch (err) {
+    // Graceful offline fallback
   }
 
   return newLead;

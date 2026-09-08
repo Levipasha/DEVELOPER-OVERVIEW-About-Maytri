@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck, Phone, Mail, Globe, MapPin, ArrowUp } from 'lucide-react';
+import { CLOUDINARY_MEDIA } from '../services/mediaConfig';
 
 export default function Footer({ onOpenPrivacy }) {
   const scrollToTop = () => {
@@ -25,7 +26,7 @@ export default function Footer({ onOpenPrivacy }) {
           {/* Column 1: Brand & RERA */}
           <div className="footer-brand-col">
             <img
-              src="/ambhuja-logo.png"
+              src={CLOUDINARY_MEDIA.logo}
               alt="Maytri Ambhuja Logo"
               className="footer-logo-img"
             />

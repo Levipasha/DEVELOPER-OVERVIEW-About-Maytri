@@ -8,25 +8,85 @@ export default function Specifications({ onOpenEnquiry }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const specCategories = [
-    { name: 'Structure', icon: Building },
-    { name: 'Wall and Surface Finishes', icon: Layers },
-    { name: 'Painting', icon: Paintbrush },
-    { name: 'Facade', icon: Building },
-    { name: 'Flooring', icon: Layers },
-    { name: 'Doors & Windows', icon: DoorOpen },
-    { name: 'Kitchen', icon: Utensils },
-    { name: 'Bathrooms & Powder Room', icon: Bath },
-    { name: 'Terrace', icon: Sun },
-    { name: 'Water Proofing', icon: Shield },
-    { name: 'Electrical', icon: Zap },
-    { name: 'Telecom / Cable / Internet', icon: Wifi },
-    { name: 'Security', icon: Shield },
-    { name: 'Back-up for Power', icon: Zap },
-    { name: 'Lift', icon: ArrowUpDown }
+    { 
+      name: 'Structure', 
+      icon: Building, 
+      desc: 'RCC Framed Structure designed to withstand wind and seismic loads (Zone II compliant) with high-grade steel and ready-mix concrete.' 
+    },
+    { 
+      name: 'Wall and Surface Finishes', 
+      icon: Layers, 
+      desc: 'Internal walls finished with smooth gypsum plaster/putty with premium acrylic emulsion. External walls with weatherproof texture paint.' 
+    },
+    { 
+      name: 'Painting', 
+      icon: Paintbrush, 
+      desc: 'Premium low-VOC washable plastic emulsion for interior walls and ceilings. Long-life weatherproof elastomeric exterior paint.' 
+    },
+    { 
+      name: 'Facade', 
+      icon: Building, 
+      desc: 'Contemporary modern facade with architectural louvers, double-height glass panels, stone cladding highlights, and weather-shield coating.' 
+    },
+    { 
+      name: 'Flooring', 
+      icon: Layers, 
+      desc: '800x800mm premium glazed vitrified tiles in living, dining, and bedrooms. Anti-skid vitrified ceramic tiles in all bathrooms and balconies.' 
+    },
+    { 
+      name: 'Doors & Windows', 
+      icon: DoorOpen, 
+      desc: 'Main door with engineered teakwood frame & designer shutter. UPVC/powder-coated aluminum sliding windows with integrated mosquito mesh.' 
+    },
+    { 
+      name: 'Kitchen', 
+      icon: Utensils, 
+      desc: 'Polished granite countertop with stainless steel sink, 2-foot ceramic tile dado, dedicated RO drinking water point, and piped gas provision.' 
+    },
+    { 
+      name: 'Bathrooms & Powder Room', 
+      icon: Bath, 
+      desc: 'Premium branded sanitary ware and CP fittings (Kohler/Grohe/equivalent) with wall-mounted EWCs, concealed flush tanks & hot/cold diverters.' 
+    },
+    { 
+      name: 'Terrace', 
+      icon: Sun, 
+      desc: 'Waterproofed open terrace with high-albedo heat-reflective tiles, parapet safety railings, and provision for solar rooftop water heating.' 
+    },
+    { 
+      name: 'Water Proofing', 
+      icon: Shield, 
+      desc: 'Multi-barrier waterproofing treatment for sunken slabs, bathrooms, terrace, overhead tanks, and exterior foundation walls.' 
+    },
+    { 
+      name: 'Electrical', 
+      icon: Zap, 
+      desc: 'Concealed fire-resistant copper wiring (Finolex/Havells) with modular switches, MCBs, inverter wiring provision, and EV charging point in parking.' 
+    },
+    { 
+      name: 'Telecom / Cable / Internet', 
+      icon: Wifi, 
+      desc: 'Fiber-to-the-Home (FTTH) high-speed internet conduit, DTH TV points in living and all bedrooms, and telephone cabling points.' 
+    },
+    { 
+      name: 'Security', 
+      icon: Shield, 
+      desc: '24x7 security monitoring with CCTV cameras across township avenues, automated boom barrier access, and video door phone provision.' 
+    },
+    { 
+      name: 'Back-up for Power', 
+      icon: Zap, 
+      desc: '100% DG power backup for common areas, streetlights, and dedicated 3-5 KVA backup for every individual villa with auto-changeover.' 
+    },
+    { 
+      name: 'Lift', 
+      icon: ArrowUpDown, 
+      desc: 'Structural shaft and electrical provision for a private 4-passenger hydraulic/gearless lift connecting Ground, First, and Terrace levels.' 
+    }
   ];
 
   const toggleAccordion = (index) => {
-    setOpenIndex(openIndex === index ? -1 : index);
+    setOpenIndex(prev => (prev === index ? -1 : index));
   };
 
   return (
@@ -78,7 +138,7 @@ export default function Specifications({ onOpenEnquiry }) {
                   >
                     <div className="spec-content-inner">
                       <p className="spec-text">
-                        Detailed specification information available on request.
+                        {spec.desc}
                       </p>
                       <button
                         className="spec-enquire-link"

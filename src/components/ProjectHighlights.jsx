@@ -1,35 +1,35 @@
 import React from 'react';
-import { Map, Building2, Trees, Compass } from 'lucide-react';
+import { Map, Building2, Trees, ShieldCheck, Home } from 'lucide-react';
 
 export default function ProjectHighlights() {
   const stats = [
     {
       value: '55',
       unit: 'Acres',
-      label: 'Project Area',
+      label: 'Project Areas',
       icon: Map,
-      description: 'Master-planned gated villa township in Hyderabad'
+      description: 'Expansive master-planned villa township near ORR Exit 11'
+    },
+    {
+      value: '516',
+      unit: 'Villas',
+      label: 'Premium Villas',
+      icon: Home,
+      description: 'Ultra-luxury 222 & 300 SQ YDS Triplex Villa residences'
     },
     {
       value: '90,000',
-      unit: 'S.ft',
+      unit: 'Sft',
       label: 'Club House',
       icon: Building2,
-      description: 'Grand clubhouse with resort-style amenities'
+      description: 'Hyderabad\'s finest grand clubhouse with world-class leisure'
     },
     {
-      value: '4.5+',
-      unit: 'Acres',
-      label: 'Central Landscape',
-      icon: Trees,
-      description: 'Dedicated green park and expansive open environments'
-    },
-    {
-      value: '55%',
-      unit: 'Open',
-      label: 'Open Space',
-      icon: Compass,
-      description: 'Pristine tree-lined avenues and wide open spaces'
+      value: '100%',
+      unit: 'Gated',
+      label: 'Gated Community',
+      icon: ShieldCheck,
+      description: '3-tier security, 4.5-acre green park & tree-lined avenues'
     }
   ];
 
@@ -39,10 +39,10 @@ export default function ProjectHighlights() {
         <div className="section-header text-center">
           <span className="eyebrow-tag">MASTER PLAN OVERVIEW</span>
           <h2 className="section-title">
-            The Crown of Maytri Group
+            Township Benchmark Features
           </h2>
           <p className="section-subtitle">
-            Crafted with expansive scales and thoughtful architectural planning across Hyderabad.
+            Crafted with expansive scales and thoughtful architectural planning near ORR Exit 11, Hyderabad.
           </p>
         </div>
 
